@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Header } from "@/components/layout/header";
+import { Header } from "@/components/layouts/header";
 import { BoardColumn } from "./board-column";
 import { IssueDetailDialog } from "@/features/issues/components/issue-detail-dialog";
 import { CreateIssueDialog } from "@/features/issues/components/create-issue-dialog";

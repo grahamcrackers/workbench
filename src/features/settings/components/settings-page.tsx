@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Header } from "@/components/layout/header";
+import { Header } from "@/components/layouts/header";
 import { User, Bell, Shield, Palette } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 

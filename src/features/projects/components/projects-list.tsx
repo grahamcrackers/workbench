@@ -2,8 +2,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Plus, FolderKanban } from "lucide-react";
 import { useProjectStore } from "@/stores/use-project-store";
-import { useNavigate } from "react-router-dom";
-import { Header } from "@/components/layout/header";
+import { useNavigate } from "react-router";
+import { Header } from "@/components/layouts/header";
 
 export function ProjectsList() {
     const projects = useProjectStore((state) => state.projects);

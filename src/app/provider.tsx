@@ -1,19 +1,16 @@
-import { useEffect } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "@/components/theme-provider";
-import { useProjectStore } from "@/stores/use-project-store";
+import { Notifications } from "@/components/ui/notifications";
+import { Spinner } from "@/components/ui/spinner";
+import { AuthLoader } from "@/lib/auth";
+import { mockIssues, mockProjects, mockUsers } from "@/lib/mock-data";
+import { queryConfig } from "@/lib/react-query";
 import { useIssueStore } from "@/stores/use-issue-store";
+import { useProjectStore } from "@/stores/use-project-store";
 import { useUserStore } from "@/stores/use-user-store";
-import { mockProjects, mockIssues, mockUsers } from "@/lib/mock-data";
-
-const queryClient = new QueryClient({
-    defaultOptions: {
-        queries: {
-            retry: false,
-            refetchOnWindowFocus: false,
-        },
-    },
-});
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { Suspense, useEffect, useState, type PropsWithChildren } from "react";
+import { HelmetProvider } from "react-helmet-async";
 
 function DataInitializer({ children }: { children: React.ReactNode }) {
     const setProjects = useProjectStore((state) => state.setProjects);
@@ -33,12 +30,33 @@ function DataInitializer({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
 }
 
-export function AppProvider({ children }: { children: React.ReactNode }) {
+export function AppProvider({ children }: PropsWithChildren) {
+    const [queryClient] = useState(() => new QueryClient({ defaultOptions: queryConfig }));
     return (
-        <QueryClientProvider client={queryClient}>
-            <ThemeProvider>
-                <DataInitializer>{children}</DataInitializer>
-            </ThemeProvider>
-        </QueryClientProvider>
+        <Suspense
+            fallback={
+                <div className="flex h-screen w-screen items-center justify-center">
+                    <Spinner size="xl" />
+                </div>
+            }
+        >
+            <HelmetProvider>
+                <QueryClientProvider client={queryClient}>
+                    <ThemeProvider>
+                        <AuthLoader
+                            renderLoading={() => (
+                                <div className="flex h-screen w-screen items-center justify-center">
+                                    <Spinner size="xl" />
+                                </div>
+                            )}
+                        >
+                            <DataInitializer>{children}</DataInitializer>
+                        </AuthLoader>
+                        <Notifications />
+                    </ThemeProvider>
+                    {import.meta.env.DEV && <ReactQueryDevtools />}
+                </QueryClientProvider>
+            </HelmetProvider>
+        </Suspense>
     );
 }

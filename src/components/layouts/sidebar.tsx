@@ -1,11 +1,12 @@
+import { paths } from "@/config/paths";
 import { cn } from "@/utils/cn";
 import { FolderKanban, LayoutDashboard, Search, Settings } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 
 const navigation = [
-    { name: "Board", href: "/", icon: LayoutDashboard },
-    { name: "Projects", href: "/projects", icon: FolderKanban },
-    { name: "Settings", href: "/settings", icon: Settings },
+    { name: "Board", href: paths.app.dashboard.getHref(), icon: LayoutDashboard },
+    { name: "Projects", href: paths.app.projects.getHref(), icon: FolderKanban },
+    { name: "Settings", href: paths.app.settings.getHref(), icon: Settings },
 ];
 
 export function Sidebar() {
