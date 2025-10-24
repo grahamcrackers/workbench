@@ -1,0 +1,17 @@
+/** @type {import("prettier").Config} */
+export default {
+    semi: true,
+    trailingComma: "all",
+    singleQuote: false,
+    printWidth: 120,
+    tabWidth: 4,
+    plugins: ["prettier-plugin-tailwindcss"],
+    overrides: [
+        {
+            files: "*.{yml,yaml}",
+            options: {
+                tabWidth: 2,
+            },
+        },
+    ],
+};

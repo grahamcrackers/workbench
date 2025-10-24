@@ -1,0 +1,18 @@
+import { create } from "zustand";
+import type { Project } from "@/types";
+
+interface ProjectStore {
+    projects: Project[];
+    currentProject: Project | null;
+    setProjects: (projects: Project[]) => void;
+    setCurrentProject: (project: Project | null) => void;
+    addProject: (project: Project) => void;
+}
+
+export const useProjectStore = create<ProjectStore>((set) => ({
+    projects: [],
+    currentProject: null,
+    setProjects: (projects) => set({ projects }),
+    setCurrentProject: (project) => set({ currentProject: project }),
+    addProject: (project) => set((state) => ({ projects: [...state.projects, project] })),
+}));

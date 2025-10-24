@@ -1,0 +1,23 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <!-- Background -->
+    <rect width="32" height="32" rx="6" fill="#2563EB"/>
+
+    <!-- Kanban columns representation -->
+    <rect x="6" y="8" width="6" height="16" rx="1.5" fill="white" opacity="0.9"/>
+    <rect x="13" y="8" width="6" height="16" rx="1.5" fill="white" opacity="0.7"/>
+    <rect x="20" y="8" width="6" height="16" rx="1.5" fill="white" opacity="0.5"/>
+
+    <!-- Task cards in first column -->
+    <rect x="7" y="9.5" width="4" height="2.5" rx="0.5" fill="#2563EB"/>
+    <rect x="7" y="13" width="4" height="2.5" rx="0.5" fill="#2563EB"/>
+    <rect x="7" y="16.5" width="4" height="2.5" rx="0.5" fill="#2563EB"/>
+
+    <!-- Task cards in second column -->
+    <rect x="14" y="9.5" width="4" height="2.5" rx="0.5" fill="#2563EB"/>
+    <rect x="14" y="13" width="4" height="2.5" rx="0.5" fill="#2563EB"/>
+
+    <!-- Task cards in third column -->
+    <rect x="21" y="9.5" width="4" height="2.5" rx="0.5" fill="#2563EB"/>
+</svg>
+
