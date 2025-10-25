@@ -5,7 +5,7 @@
 export type BaseEntity = {
     id: string;
     createdAt: number;
-    updatedAt: number;
+    updatedAt?: number;
 };
 
 export type Entity<T> = {
