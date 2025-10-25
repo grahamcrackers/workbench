@@ -23,8 +23,8 @@ export const paths = {
             getHref: () => "/app",
         },
         dashboard: {
-            path: "",
-            getHref: () => "/app",
+            path: "/app/dashboard",
+            getHref: () => "/app/dashboard",
         },
         projects: {
             path: "projects",
