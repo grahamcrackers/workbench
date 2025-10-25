@@ -5,6 +5,7 @@
 export type BaseEntity = {
     id: string;
     createdAt: number;
+    updatedAt: number;
 };
 
 export type Entity<T> = {
@@ -47,4 +48,11 @@ export type Comment = Entity<{
     body: string;
     discussionId: string;
     author: User;
+}>;
+
+export type Project = Entity<{
+    name: string;
+    key: string;
+    description: string;
+    teamId: string;
 }>;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Header } from "@/components/layouts/header";
-import { BoardColumn } from "./board-column";
+import { BoardColumn } from "../../../features/board/components/board-column";
 import { IssueDetailDialog } from "@/features/issues/components/issue-detail-dialog";
 import { CreateIssueDialog } from "@/features/issues/components/create-issue-dialog";
 import { useIssueStore } from "@/stores/use-issue-store";
@@ -8,7 +8,7 @@ import { useProjectStore } from "@/stores/use-project-store";
 import type { Issue } from "@/types";
 import { IssueStatus } from "@/types";
 
-export function BoardView() {
+export function BoardRoute() {
     const issues = useIssueStore((state) => state.issues);
     const currentProject = useProjectStore((state) => state.currentProject);
     const selectedIssue = useIssueStore((state) => state.selectedIssue);

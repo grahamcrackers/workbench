@@ -1,5 +1,4 @@
 import { paths } from "@/config/paths";
-import { BoardView } from "@/features/board/components/board-view";
 import { ProjectsList } from "@/features/projects/components/projects-list";
 import { SettingsPage } from "@/features/settings/components/settings-page";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
@@ -47,7 +46,12 @@ export const createAppRouter = (queryClient: QueryClient) => {
             children: [
                 {
                     index: true,
-                    element: <BoardView />,
+                    lazy: async () => {
+                        const { BoardRoute } = await import("./routes/app/board-route");
+                        return {
+                            Component: BoardRoute,
+                        };
+                    },
                 },
                 {
                     path: paths.app.projects.path,

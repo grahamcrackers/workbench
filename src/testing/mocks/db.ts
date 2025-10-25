@@ -34,6 +34,27 @@ const models = {
         discussionId: String,
         createdAt: Date.now,
     },
+    project: {
+        id: primaryKey(nanoid),
+        name: String,
+        key: String,
+        description: String,
+        createdAt: Date.now,
+        updatedAt: Date.now,
+    },
+    issue: {
+        id: primaryKey(nanoid),
+        projectId: String,
+        title: String,
+        description: String,
+        status: String,
+        priority: String,
+        type: String,
+        assigneeId: String,
+        reporterId: String,
+        createdAt: Date.now,
+        updatedAt: Date.now,
+    },
 };
 
 export const db = factory(models);
